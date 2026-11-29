@@ -18,6 +18,7 @@ class TestAll {
         runner.addCase(new TestBlob());
         runner.addCase(new TestPreparedBlob());
         runner.addCase(new TestInt64());
+        runner.addCase(new TestQueryErrors());
 
         Report.create(runner, SuccessResultsDisplayMode.AlwaysShowSuccessResults, HeaderDisplayMode.NeverShowHeader);
         runner.run();
