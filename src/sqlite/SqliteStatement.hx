@@ -45,6 +45,11 @@ class SqliteStatement extends Finalizable {
         return this;
     }
 
+    public function bindInt64(index:Int, value:haxe.Int64):SqliteStatement {
+        untyped __cpp__("sqlite3_bind_int64({0}, {1}, {2})", stmt, index, value);
+        return this;
+    }
+
     public function bindFloat(index:Int, value:Float):SqliteStatement {
         untyped __cpp__("sqlite3_bind_double({0}, {1}, {2})", stmt, index, value);
         return this;
@@ -90,7 +95,14 @@ class SqliteStatement extends Finalizable {
                             var type = sqlite3_column_type(stmt.raw, i);
                             switch (type) {
                                 case Sqlite.INTEGER:
-                                    Reflect.setField(data, columnNames[i], sqlite3_column_int(stmt.raw, i));
+                                    // A value that fits in 32 bits stays an Int; a larger one is returned
+                                    // as an Int64 rather than cut to its low 32 bits.
+                                    var value:haxe.Int64 = sqlite3_column_int64(stmt.raw, i);
+                                    if (value.high == (value.low >> 31)) {
+                                        Reflect.setField(data, columnNames[i], value.low);
+                                    } else {
+                                        Reflect.setField(data, columnNames[i], value);
+                                    }
                                 case Sqlite.FLOAT:    
                                     Reflect.setField(data, columnNames[i], sqlite3_column_double(stmt.raw, i));
                                 case Sqlite.TEXT:

@@ -49,6 +49,7 @@ extern class RawSqlite {
     @:native("sqlite3_column_value")        static function sqlite3_column_value(stmt:RawPointer<RawSqliteStmt>, index:Int):RawPointer<RawSqliteValue>;
     @:native("sqlite3_column_type")         static function sqlite3_column_type(stmt:RawPointer<RawSqliteStmt>, index:Int):Int;
     @:native("sqlite3_column_int")          static function sqlite3_column_int(stmt:RawPointer<RawSqliteStmt>, index:Int):Int;
+    @:native("sqlite3_column_int64")        static function sqlite3_column_int64(stmt:RawPointer<RawSqliteStmt>, index:Int):cpp.Int64;
     @:native("sqlite3_column_double")       static function sqlite3_column_double(stmt:RawPointer<RawSqliteStmt>, index:Int):Float;
     @:native("sqlite3_column_blob")         static function sqlite3_column_blob(stmt:RawPointer<RawSqliteStmt>, index:Int):RawConstPointer<cpp.Void>;
     @:native("sqlite3_column_bytes")        static function sqlite3_column_bytes(stmt:RawPointer<RawSqliteStmt>, index:Int):Int;
